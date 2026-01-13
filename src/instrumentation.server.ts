@@ -2,8 +2,6 @@ import { NodeSDK } from '@opentelemetry/sdk-node'
 import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-proto'
 import { BatchSpanProcessor } from '@opentelemetry/sdk-trace-node'
 
-console.log('starting OTEL')
-
 const traceExporter = new OTLPTraceExporter({
 	url: `${process.env.AXIOM_URL}/v1/traces`,
 	headers: {
