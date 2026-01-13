@@ -12,12 +12,10 @@
 	let { children } = $props()
 
 	onMount(() => {
-		console.log('initially')
 		posthog.init()
 	})
 
 	afterNavigate(() => {
-		console.log('after nav')
 		posthog.pageView()
 	})
 </script>

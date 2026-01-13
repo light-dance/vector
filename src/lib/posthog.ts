@@ -1,4 +1,4 @@
-import { browser } from '$app/environment'
+import { browser, dev } from '$app/environment'
 import posthogSDK from 'posthog-js'
 import { PUBLIC_POSTHOG_KEY, PUBLIC_POSTHOG_HOST } from '$env/static/public'
 
@@ -18,24 +18,32 @@ export const posthog = {
 	/** Capture a pageview event. Call on every navigation. */
 	pageView() {
 		if (!browser) return
+		if (dev) return
+
 		posthogSDK.capture('$pageview')
 	},
 
 	/** Capture a custom event with optional properties. */
 	event(event: string, properties?: Record<string, unknown>) {
 		if (!browser) return
+		if (dev) return
+
 		posthogSDK.capture(event, properties)
 	},
 
 	/** Link future events to a user ID. Call after login. */
 	identifyUser(userId: string, properties?: Record<string, unknown>) {
 		if (!browser) return
+		if (dev) return
+
 		posthogSDK.identify(userId, properties)
 	},
 
 	/** Clear user identity. Call on logout. */
 	resetUser() {
 		if (!browser) return
+		if (dev) return
+
 		posthogSDK.reset()
 	}
 }
