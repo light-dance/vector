@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { onMount } from 'svelte'
 	import { afterNavigate } from '$app/navigation'
 
 	import '$tailwind'
@@ -11,11 +10,8 @@
 
 	let { children } = $props()
 
-	onMount(() => {
-		posthog.init()
-	})
-
 	afterNavigate(() => {
+		posthog.init()
 		posthog.pageView()
 	})
 </script>
