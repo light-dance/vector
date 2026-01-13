@@ -12,7 +12,9 @@ const config = {
 	kit: {
 		adapter: adapter(),
 		experimental: {
-			remoteFunctions: true
+			remoteFunctions: true,
+			tracing: { server: true },
+			instrumentation: { server: true }
 		},
 		alias: {
 			$remotes: 'src/lib/remotes',
