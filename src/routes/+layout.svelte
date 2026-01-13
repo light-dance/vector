@@ -1,11 +1,19 @@
 <script lang="ts">
-	import '$tailwind'
-	import { SeoTags } from '@opensky/seo'
+	import { afterNavigate } from '$app/navigation'
 
+	import '$tailwind'
 	import '@fontsource-variable/inter'
 	import favicon from '$lib/assets/favicon.svg'
 
+	import { SeoTags } from '@opensky/seo'
+	import { posthog } from '$lib/posthog'
+
 	let { children } = $props()
+
+	afterNavigate(() => {
+		posthog.init()
+		posthog.pageView()
+	})
 </script>
 
 <!-- SEO Tags Mount -->
