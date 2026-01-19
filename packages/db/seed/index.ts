@@ -1,19 +1,13 @@
-import { SQL } from 'bun'
-import { drizzle } from 'drizzle-orm/bun-sql'
-
-import * as schema from '../../src/lib/server/db/schema'
-import { relations } from '../../src/lib/server/db/schema/relations'
-
+import { createDb } from '../src/client'
 import { seedInventory } from './inventory'
 
 if (!process.env.DB_URL) throw new Error('DB_URL is not set')
 
-const client = new SQL(process.env.DB_URL)
-const db = drizzle({ client, schema, relations })
+const db = createDb(process.env.DB_URL)
 
 // Start Seeding Database
 export async function seed() {
-	console.log('🌱 Seeding database...')
+	console.log('Seeding database')
 
 	try {
 		await seedInventory(db)
@@ -21,8 +15,6 @@ export async function seed() {
 	} catch (error) {
 		console.error('❌ Error seeding database:', error)
 		throw error
-	} finally {
-		await client.end()
 	}
 }
 

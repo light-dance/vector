@@ -28,10 +28,10 @@ export const session = pgTable(
 		invalidatedAt: timestamp('invalidated_at', { mode: 'date', withTimezone: true })
 	},
 	(table) => [
-		index('session_user_id_idx').on(table.userId), // For listAllUserSessions and invalidateAllUserSessions queries
-		index('session_last_seen_at_idx').on(table.lastSeenAt), // For listAllUserSessions ordering
-		index('session_expires_at_idx').on(table.expiresAt), // For cleanup
-		index('session_invalidated_at_idx').on(table.invalidatedAt) // For cleanup
+		index('session_user_id_idx').on(table.userId),
+		index('session_last_seen_at_idx').on(table.lastSeenAt),
+		index('session_expires_at_idx').on(table.expiresAt),
+		index('session_invalidated_at_idx').on(table.invalidatedAt)
 	]
 )
 
@@ -47,9 +47,7 @@ export const key = pgTable(
 		credential: text('credential'),
 		createdAt: timestamp('created_at', { mode: 'date', withTimezone: true }).notNull().defaultNow()
 	},
-	(table) => [
-		index('key_user_id_idx').on(table.userId) // listUserPasskeys query
-	]
+	(table) => [index('key_user_id_idx').on(table.userId)]
 )
 
 export const challenge = pgTable(
@@ -68,10 +66,10 @@ export const challenge = pgTable(
 		expiresAt: timestamp('expires_at', { mode: 'date', withTimezone: true }).notNull()
 	},
 	(table) => [
-		index('challenge_type_credential_idx').on(table.type, table.credential), // For getChallenge by credential
-		index('challenge_type_session_id_idx').on(table.type, table.sessionId), // For getChallenge by sessionId
-		index('challenge_type_identifier_idx').on(table.type, table.identifier), // For cleanup by identifier
-		index('challenge_expires_at_idx').on(table.expiresAt) // For cleanup by expiry
+		index('challenge_type_credential_idx').on(table.type, table.credential),
+		index('challenge_type_session_id_idx').on(table.type, table.sessionId),
+		index('challenge_type_identifier_idx').on(table.type, table.identifier),
+		index('challenge_expires_at_idx').on(table.expiresAt)
 	]
 )
 
